@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion'
 import { Ship, FileCheck2, PackageCheck, Globe2, Clock, Headphones } from 'lucide-react'
 import PageTransition from '../components/PageTransition.jsx'
+import Seo from '../components/Seo.jsx'
 import PageHero from '../components/PageHero.jsx'
 import MediaFrame from '../components/MediaFrame.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -30,6 +30,11 @@ const capabilities = [
 export default function GlobalReach() {
   return (
     <PageTransition>
+      <Seo
+        title="Calcium Carbonate Exporter | PAN India & Global Supply — Deca Microns"
+        description="Domestic and export supply of calcite and dolomite powder from Gujarat, India — PAN India delivery plus export documentation, custom packaging and logistics to the Middle East, Africa, South Asia and beyond."
+        keywords="calcium carbonate exporter India, dolomite powder exporter, bulk calcite powder supplier, PAN India mineral supplier, GCC export Gujarat"
+      />
       <PageHero
         breadcrumb="Global Reach"
         eyebrow="Domestic & Export"
@@ -45,7 +50,7 @@ export default function GlobalReach() {
             <div>
               <Kicker>Markets served</Kicker>
               <Title className="mt-6">Trusted across regions</Title>
-              <Lead className="mt-6">Representative markets — a placeholder list you can refine.</Lead>
+              <Lead className="mt-6">Representative markets.</Lead>
               <ul className="mt-10 border-t border-ink-900/10">
                 {regions.map((r, i) => (
                   <li
@@ -56,7 +61,7 @@ export default function GlobalReach() {
                       <span className="display text-base text-copper-500">{String(i + 1).padStart(2, '0')}</span>
                       <span className="display text-xl text-ink-900">{r.name}</span>
                     </span>
-                    <span className="hidden text-sm text-brand-600/55 sm:block">{r.note}</span>
+                    <span className="hidden text-sm text-brand-600/75 sm:block">{r.note}</span>
                   </li>
                 ))}
               </ul>

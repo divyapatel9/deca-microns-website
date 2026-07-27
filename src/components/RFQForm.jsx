@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import emailjs from '@emailjs/browser'
+import { CheckCircle2, Loader2, Send, AlertTriangle } from 'lucide-react'
 import products from '../data/products.js'
+import siteConfig from '../config/siteConfig.js'
+
+const EASE = [0.16, 1, 0.3, 1]
 
 const initial = {
   name: '',
@@ -15,10 +19,14 @@ const initial = {
   message: '',
 }
 
-export default function RFQForm({ compact = false }) {
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+export default function RFQForm({ compact = false, onClose }) {
   const [form, setForm] = useState(initial)
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState('idle') // idle | sending | success
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
 
   const update = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
@@ -37,37 +45,71 @@ export default function RFQForm({ compact = false }) {
     e.preventDefault()
     if (!validate()) return
     setStatus('sending')
-    // ===== Placeholder submit handler =====
-    // Wire this to your email service / API / backend.
-    // e.g. await fetch('/api/rfq', { method: 'POST', body: JSON.stringify(form) })
-    await new Promise((r) => setTimeout(r, 1200))
-    console.log('RFQ submitted:', form)
-    setStatus('success')
-    setForm(initial)
+
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      console.error(
+        'EmailJS is not configured — set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID and VITE_EMAILJS_PUBLIC_KEY in .env',
+      )
+      setStatus('error')
+      return
+    }
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          name: form.name,
+          company: form.company,
+          email: form.email,
+          phone: form.phone,
+          country: form.country || 'Not specified',
+          buyer_type: form.buyerType,
+          product: form.product,
+          quantity: form.quantity || 'Not specified',
+          message: form.message || 'No additional details provided.',
+          to_email: siteConfig.contact.email,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY },
+      )
+      setStatus('success')
+      setForm(initial)
+    } catch (err) {
+      console.error('EmailJS send failed:', err)
+      setStatus('error')
+    }
   }
 
   if (status === 'success') {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center gap-4 rounded-[1.5rem] border border-ink-900/10 bg-white p-12 text-center shadow-soft"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="flex flex-col items-center gap-4 border border-ink-900/10 bg-mist-50 p-12 text-center shadow-soft"
       >
         <CheckCircle2 className="h-14 w-14 text-copper-500" />
         <h3 className="display text-2xl text-ink-900">Enquiry received</h3>
-        <p className="max-w-md text-brand-600/65">
+        <p className="max-w-md text-brand-600/70">
           Thank you. Our team will review your requirement and respond within one business day with a tailored quote.
         </p>
-        <button onClick={() => setStatus('idle')} className="btn-ghost mt-2">
-          Submit another enquiry
-        </button>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+          <button onClick={() => setStatus('idle')} className="btn-ghost">
+            Submit another enquiry
+          </button>
+          {onClose && (
+            <button onClick={onClose} className="btn-primary">
+              Close
+            </button>
+          )}
+        </div>
       </motion.div>
     )
   }
 
   const field = (label, key, type = 'text', extra = {}) => (
     <div className={extra.full ? 'sm:col-span-2' : ''}>
-      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-brand-600/60">
+      <label className="mb-1.5 block font-mono text-[0.68rem] font-medium uppercase tracking-[0.1em] text-brand-600/60">
         {label} {extra.required && <span className="text-copper-500">*</span>}
       </label>
       <input
@@ -75,7 +117,7 @@ export default function RFQForm({ compact = false }) {
         value={form[key]}
         onChange={update(key)}
         placeholder={extra.placeholder}
-        className={`w-full border-0 border-b bg-transparent px-0 py-2.5 text-sm text-ink-900 outline-none transition placeholder:text-brand-600/35 focus:border-copper-500 ${
+        className={`w-full border-0 border-b bg-transparent px-0 py-2.5 text-sm text-ink-900 outline-none transition placeholder:text-brand-600/50 focus:border-copper-500 ${
           errors[key] ? 'border-red-400' : 'border-ink-900/20'
         }`}
       />
@@ -84,10 +126,10 @@ export default function RFQForm({ compact = false }) {
   )
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-[1.5rem] border border-ink-900/10 bg-white p-7 shadow-soft sm:p-9">
+    <form onSubmit={handleSubmit} className="border border-ink-900/10 bg-mist-50 p-7 shadow-soft sm:p-9">
       <div className="grid gap-5 sm:grid-cols-2">
         {field('Full Name', 'name', 'text', { required: true, placeholder: 'Jane Doe' })}
-        {field('Company', 'company', 'text', { required: true, placeholder: 'Acme Industries' })}
+        {field('Company', 'company', 'text', { required: true, placeholder: 'ABC Company' })}
         {field('Email', 'email', 'email', { required: true, placeholder: 'you@company.com' })}
         {field('Phone / WhatsApp', 'phone', 'text', { required: true, placeholder: '+91 90333 02498' })}
 
@@ -95,7 +137,7 @@ export default function RFQForm({ compact = false }) {
 
         {!compact && (
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-brand-600/60">Buyer Type</label>
+            <label className="mb-1.5 block font-mono text-[0.68rem] font-medium uppercase tracking-[0.1em] text-brand-600/60">Buyer Type</label>
             <select
               value={form.buyerType}
               onChange={update('buyerType')}
@@ -109,7 +151,7 @@ export default function RFQForm({ compact = false }) {
         )}
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-brand-600/60">
+          <label className="mb-1.5 block font-mono text-[0.68rem] font-medium uppercase tracking-[0.1em] text-brand-600/60">
             Product of Interest <span className="text-copper-500">*</span>
           </label>
           <select
@@ -133,16 +175,29 @@ export default function RFQForm({ compact = false }) {
         {field('Est. Quantity (MT / month)', 'quantity', 'text', { placeholder: 'e.g. 50 MT' })}
 
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-brand-600/60">Requirement Details</label>
+          <label className="mb-1.5 block font-mono text-[0.68rem] font-medium uppercase tracking-[0.1em] text-brand-600/60">Requirement Details</label>
           <textarea
             rows={compact ? 3 : 4}
             value={form.message}
             onChange={update('message')}
             placeholder="Tell us about your application, target specs, packaging and delivery location."
-            className="w-full border-0 border-b border-ink-900/20 bg-transparent px-0 py-2.5 text-sm text-ink-900 outline-none transition placeholder:text-brand-600/35 focus:border-copper-500"
+            className="w-full border-0 border-b border-ink-900/20 bg-transparent px-0 py-2.5 text-sm text-ink-900 outline-none transition placeholder:text-brand-600/50 focus:border-copper-500"
           />
         </div>
       </div>
+
+      {status === 'error' && (
+        <div className="mt-6 flex items-start gap-3 border border-red-300 bg-red-50 p-4 text-sm text-red-700">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>
+            Something went wrong sending your enquiry. Please try again, or reach us directly at{' '}
+            <a href={`mailto:${siteConfig.contact.email}`} className="font-semibold underline">
+              {siteConfig.contact.email}
+            </a>{' '}
+            / <a href={`tel:${siteConfig.contact.phone}`} className="font-semibold underline">{siteConfig.contact.phone}</a>.
+          </p>
+        </div>
+      )}
 
       <button type="submit" disabled={status === 'sending'} className="btn-primary mt-6 w-full sm:w-auto">
         {status === 'sending' ? (
@@ -155,7 +210,7 @@ export default function RFQForm({ compact = false }) {
           </>
         )}
       </button>
-      <p className="mt-4 text-xs text-brand-600/45">
+      <p className="mt-4 text-xs text-brand-600/70">
         We respect your privacy. Your details are used only to respond to this enquiry.
       </p>
     </form>

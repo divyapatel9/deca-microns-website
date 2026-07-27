@@ -1,16 +1,19 @@
 import { motion } from 'framer-motion'
 
+// Weighty, grounded scroll reveal — a measured rise, never a bounce.
+const EASE = [0.16, 1, 0.3, 1]
+
 const variants = {
   hidden: (d) => ({
     opacity: 0,
-    y: d === 'up' ? 28 : d === 'down' ? -28 : 0,
-    x: d === 'left' ? 28 : d === 'right' ? -28 : 0,
+    y: d === 'up' ? 22 : d === 'down' ? -22 : 0,
+    x: d === 'left' ? 22 : d === 'right' ? -22 : 0,
   }),
   show: {
     opacity: 1,
     y: 0,
     x: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.7, ease: EASE },
   },
 }
 

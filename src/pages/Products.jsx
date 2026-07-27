@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Layers, ScanLine } from 'lucide-react'
 import PageTransition from '../components/PageTransition.jsx'
+import Seo from '../components/Seo.jsx'
 import PageHero from '../components/PageHero.jsx'
 import MediaFrame from '../components/MediaFrame.jsx'
 import CTASection from '../components/CTASection.jsx'
@@ -11,12 +12,18 @@ import products, { coatingNote } from '../data/products.js'
 export default function Products() {
   return (
     <PageTransition>
+      <Seo
+        title="Calcite & Dolomite Powder Manufacturer | GCC Supplier India — Deca Microns"
+        description="Micronized calcite powder and dolomite powder, 8–25 micron D97, coated or uncoated with stearic acid. Ground calcium carbonate manufacturer and supplier for paints, plastics, rubber, paper and construction industries."
+        keywords="calcite powder supplier, dolomite powder supplier, micronized calcium carbonate, coated calcium carbonate, GCC powder manufacturer"
+      />
       <PageHero
         breadcrumb="Products"
         eyebrow="Our Minerals"
         title="Calcite and dolomite,"
         titleAccent="precisely milled."
-        subtitle="Two carbonate minerals, each engineered to a specified D97 between 8 and 22 microns — and each available with an optional stearic-acid surface coating."
+        subtitle="Two carbonate minerals, each engineered to a specified D97 between 8 and 25 microns — and each available with an optional stearic-acid surface coating."
+        video="/deca-raw-material.mp4"
       />
 
       {/* Intro line */}
@@ -43,7 +50,7 @@ export default function Products() {
             <a
               key={p.slug}
               href={`#${p.slug}`}
-              className="rounded-full border border-ink-900/15 bg-white px-4 py-2 text-sm font-semibold text-ink-900/80 transition-colors hover:border-copper-500 hover:text-copper-500"
+              className="border border-ink-900/15 bg-mist-50 px-4 py-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.08em] text-ink-900/80 transition-colors hover:border-copper-500 hover:text-copper-500"
             >
               {p.name}
             </a>
@@ -59,7 +66,7 @@ export default function Products() {
             return (
               <Reveal key={p.slug}>
                 <article id={p.slug} className="grid items-start gap-12 lg:grid-cols-2">
-                  <div className={reversed ? 'lg:order-2' : ''}>
+                  <div className={`lg:sticky lg:top-28 lg:self-start ${reversed ? 'lg:order-2' : ''}`}>
                     <div className="relative">
                       <MediaFrame
                         src={p.image}
@@ -69,21 +76,21 @@ export default function Products() {
                         className="aspect-[4/3] shadow-lift"
                         parallax
                       />
-                      <span className="absolute left-5 top-5 bg-mist-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-900 shadow-soft">
-                        D97 · 8–22 µm
+                      <span className="absolute left-5 top-5 border border-ink-900/10 bg-mist-50 px-4 py-2 font-mono text-[0.68rem] font-medium tracking-[0.16em] text-ink-900 shadow-soft">
+                        D97 · 8–25 µm
                       </span>
                     </div>
                   </div>
                   <div className={reversed ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}>
                     <span className="display text-lg italic text-copper-500">{p.formula}</span>
                     <h2 className="mt-2 display text-4xl text-ink-900 sm:text-5xl">{p.name}</h2>
-                    <p className="mt-2 text-sm font-semibold uppercase tracking-[0.16em] text-brand-600/50">
+                    <p className="mt-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-brand-600/75">
                       {p.mineral}
                     </p>
-                    <p className="mt-6 leading-relaxed text-brand-600/70">{p.description}</p>
+                    <p className="mt-6 font-light leading-relaxed text-brand-600/75">{p.description}</p>
 
                     <div className="mt-8 flex items-center gap-3 text-sm text-brand-600">
-                      <span className="grid h-9 w-9 place-items-center rounded-full border border-copper-500/40 text-copper-500">
+                      <span className="grid h-9 w-9 place-items-center border border-copper-500/40 text-copper-500">
                         <Layers className="h-4 w-4" />
                       </span>
                       {coatingNote}
@@ -95,7 +102,7 @@ export default function Products() {
                         {p.highlights.map((h) => (
                           <div key={h.label} className="flex-1 pr-5 first:pl-0 [&:not(:first-child)]:pl-5">
                             <div className="display text-2xl text-ink-900">{h.value}</div>
-                            <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600/50">{h.label}</p>
+                            <p className="mt-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.14em] text-brand-600/75">{h.label}</p>
                           </div>
                         ))}
                       </div>
@@ -103,7 +110,7 @@ export default function Products() {
 
                     {/* Specifications */}
                     <div className="mt-10">
-                      <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-600/60">Specifications</h3>
+                      <h3 className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-brand-600/60">Specifications</h3>
                       <dl className="mt-4 divide-y divide-ink-900/10 border-y border-ink-900/10">
                         {Object.entries(p.specs).map(([k, v]) => (
                           <div key={k} className="grid grid-cols-[1fr_auto] items-baseline gap-6 py-3 sm:grid-cols-[0.8fr_1.2fr]">
@@ -117,10 +124,10 @@ export default function Products() {
                     {/* Packaging */}
                     {p.packaging?.length ? (
                       <div className="mt-8">
-                        <h4 className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-600/60">Packaging</h4>
+                        <h4 className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-brand-600/60">Packaging</h4>
                         <ul className="mt-3 flex flex-wrap gap-2">
                           {p.packaging.map((pkg) => (
-                            <li key={pkg} className="rounded-full border border-ink-900/15 bg-white px-3 py-1 text-xs text-ink-900/80">{pkg}</li>
+                            <li key={pkg} className="border border-ink-900/15 bg-mist-50 px-3 py-1 text-xs text-ink-900/80">{pkg}</li>
                           ))}
                         </ul>
                       </div>

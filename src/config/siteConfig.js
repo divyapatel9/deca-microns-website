@@ -16,8 +16,7 @@ export const siteConfig = {
     addressLines: [
       'Deca Microns Pvt Ltd',
       'Survey No. 20, Near Toll Plaza, Abu Highway, At: Hebatpur',
-      'Tal: Palanpur, Dist: Banaskantha, Gujarat',
-      'GSTIN/UIN: 24AAKCD3358D1ZU',
+      'Tal: Palanpur, Dist: Banaskantha, Gujarat, India',
     ],
     mapsQuery: 'Deca Microns Pvt Ltd, Survey No. 20, Near Toll Plaza, Abu Highway, Hebatpur, Palanpur, Banaskantha, Gujarat, India',
   },

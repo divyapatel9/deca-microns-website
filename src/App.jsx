@@ -5,6 +5,7 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
 import FloatingActions from './components/FloatingActions.jsx'
+import QuoteModal from './components/QuoteModal.jsx'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
@@ -45,6 +46,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingActions />
+      <QuoteModal />
     </div>
   )
 }

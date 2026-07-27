@@ -18,7 +18,7 @@ export default function FloatingActions() {
         href={`https://wa.me/${wa}`}
         target="_blank"
         rel="noreferrer"
-        className="grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-soft transition hover:scale-105"
+        className="grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-soft transition duration-300 hover:scale-105"
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle className="h-5 w-5" />
@@ -26,7 +26,7 @@ export default function FloatingActions() {
       {show && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="grid h-12 w-12 place-items-center rounded-full bg-ink-900 text-white shadow-soft transition hover:scale-105"
+          className="grid h-12 w-12 place-items-center rounded-full bg-ink-900 text-mist-50 shadow-soft transition duration-300 hover:scale-105 hover:bg-brand-800"
           aria-label="Back to top"
         >
           <ArrowUp className="h-5 w-5" />

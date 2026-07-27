@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { Download, ArrowRight, Package, Layers, ArrowLeft, ScanLine } from 'lucide-react'
 import PageTransition from '../components/PageTransition.jsx'
+import Seo from '../components/Seo.jsx'
 import PageHero from '../components/PageHero.jsx'
 import MediaFrame from '../components/MediaFrame.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -14,6 +15,11 @@ export default function ProductDetail() {
 
   return (
     <PageTransition>
+      <Seo
+        title={`${product.name} Manufacturer in India | Deca Microns`}
+        description={`${product.intro} Manufactured in Gujarat, India — available uncoated or stearic acid coated.`}
+        keywords={`${product.name.toLowerCase()} manufacturer, ${product.name.toLowerCase()} supplier, micronized ${product.mineral.toLowerCase()}, coated ${product.name.toLowerCase()}, ${product.name.toLowerCase()} India`}
+      />
       <PageHero
         breadcrumb={`Products / ${product.name}`}
         eyebrow={product.mineral}
@@ -47,14 +53,14 @@ export default function ProductDetail() {
             <Reveal direction="left">
               <div className="lg:pl-6">
                 <span className="kicker">Overview</span>
-                <p className="mt-6 text-lg leading-relaxed text-brand-600/75">{product.description}</p>
+                <p className="mt-6 text-lg font-light leading-relaxed text-brand-600/80">{product.description}</p>
 
                 {/* highlights as hairline figures */}
                 <div className="mt-9 flex divide-x divide-ink-900/10">
                   {product.highlights.map((h) => (
                     <div key={h.label} className="flex-1 pr-6 first:pl-0 [&:not(:first-child)]:pl-6">
                       <div className="display text-3xl text-ink-900">{h.value}</div>
-                      <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-600/50">
+                      <p className="mt-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.14em] text-brand-600/75">
                         {h.label}
                       </p>
                     </div>
@@ -62,7 +68,7 @@ export default function ProductDetail() {
                 </div>
 
                 <div className="mt-9 flex items-center gap-3 text-sm text-brand-600">
-                  <span className="grid h-9 w-9 place-items-center rounded-full border border-copper-500/40 text-copper-500">
+                  <span className="grid h-9 w-9 place-items-center border border-copper-500/40 text-copper-500">
                     <Layers className="h-4 w-4" />
                   </span>
                   {coatingNote}
@@ -87,14 +93,13 @@ export default function ProductDetail() {
               <dl className="mt-10 border-t border-ink-900/12">
                 {Object.entries(product.specs).map(([k, v]) => (
                   <div key={k} className="flex items-baseline justify-between gap-6 border-b border-ink-900/10 py-4">
-                    <dt className="text-sm uppercase tracking-[0.1em] text-brand-600/55">{k}</dt>
+                    <dt className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-brand-600/75">{k}</dt>
                     <dd className="display text-right text-lg text-ink-900">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-xs text-brand-600/45">
-                Typical values; customizable to your requirement. Placeholder data — edit in{' '}
-                <code className="text-accent-700">src/data/products.js</code>.
+              <p className="mt-4 text-xs text-brand-600/65">
+                Typical values; customizable to your requirement.
               </p>
             </Reveal>
 
@@ -115,7 +120,6 @@ export default function ProductDetail() {
                 href="#"
                 onClick={(e) => e.preventDefault()}
                 className="link-arrow mt-12 text-ink-900"
-                title="Placeholder — attach your real TDS PDF"
               >
                 <Download className="h-4 w-4 text-copper-500" />
                 <span className="ul-grow">Download Technical Data Sheet (PDF)</span>

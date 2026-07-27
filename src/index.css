@@ -2,11 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   Deca Microns — "Corporate Industrial Authority"
+   Graphite & Brass on Bone. Marcellus (display) · Sora (body) ·
+   IBM Plex Mono (technical / data voice).
+   ===================================================================== */
+
 :root {
-  --brand: #1c2733;
-  --blue: #2e4a93;
-  --slate: #83898f;
-  --accent: #b5652e;
+  --ink: #16181b;
+  --brass: #b08432;
+  --bone: #f3f0e8;
+  --stone: #5c564a;
+  --ease-authority: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
@@ -15,10 +22,9 @@ html {
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(46, 74, 147, 0.05), transparent 34%),
-    #edf0f3;
+    linear-gradient(180deg, rgba(22, 24, 27, 0.03), transparent 12rem),
+    var(--bone);
   @apply text-ink-900 font-sans antialiased overflow-x-hidden;
-  background-attachment: fixed;
   font-feature-settings: 'ss01', 'cv01';
 }
 
@@ -30,21 +36,24 @@ h1, h2, h3, h4 {
   .container-page {
     @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12;
   }
+
+  /* Buttons — sharp, near-square, monumental. No pill shapes. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2;
   }
-.btn-primary {
-    @apply btn bg-[#10182B] text-[#EDF0F3] hover:bg-brand-600 hover:shadow-lift focus:ring-brand-500;
+  .btn-primary {
+    @apply btn bg-ink-900 text-mist-50 hover:bg-brand-800 hover:shadow-lift focus:ring-brand-500;
   }
-.btn-accent {
-    @apply btn bg-[#B5652E] text-[#EDF0F3] hover:bg-[#954F25] hover:shadow-glow focus:ring-copper-500;
+  .btn-accent {
+    @apply btn bg-copper-500 text-mist-50 hover:bg-accent-600 hover:shadow-glow focus:ring-copper-500;
   }
   .btn-ghost {
-    @apply btn border border-ink-900/20 bg-transparent text-ink-900 hover:border-ink-900/50 hover:bg-ink-900/5;
+    @apply btn border border-ink-900/25 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-ink-900/5;
   }
-  /* Section label: short gold rule + uppercase text (no pill box) */
+
+  /* Section label: short brass rule + uppercase mono kicker (no pill box) */
   .kicker {
-    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-copper-500;
+    @apply inline-flex items-center gap-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.32em] text-copper-500;
   }
   .kicker::before {
     content: '';
@@ -53,9 +62,11 @@ h1, h2, h3, h4 {
   .kicker-light {
     @apply text-copper-500;
   }
+
   .display {
-    @apply font-display font-semibold tracking-tight;
+    @apply font-display tracking-tight;
   }
+
   /* Animated underline link */
   .link-arrow {
     @apply inline-flex items-center gap-2 text-sm font-semibold text-ink-900;
@@ -66,17 +77,27 @@ h1, h2, h3, h4 {
   .section {
     @apply py-24 sm:py-28;
   }
+
   /* Underline-grow utility for editorial links */
   .ul-grow {
     background-image: linear-gradient(currentColor, currentColor);
     background-position: 0 100%;
     background-repeat: no-repeat;
     background-size: 0% 1.5px;
-    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-size 0.45s var(--ease-authority);
     padding-bottom: 2px;
   }
   .ul-grow:hover {
     background-size: 100% 1.5px;
+  }
+
+  /* Section index — oversized translucent numeral used across the site
+     in place of card borders to carry hierarchy. */
+  .index-mark {
+    @apply font-display leading-none text-ink-900/10;
+  }
+  .index-mark-light {
+    @apply font-display leading-none text-white/10;
   }
 }
 
@@ -89,36 +110,44 @@ h1, h2, h3, h4 {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #edf0f3;
+  background: var(--brass);
+  color: var(--bone);
 }
 
+/* Corner-tick "etched" reveal — a controlled materials-lab wipe,
+   used for the mineral spec panels. */
 @keyframes etch-in {
   from { clip-path: inset(0 100% 100% 0); }
   to { clip-path: inset(0 0 0 0); }
 }
+.etched-panel { animation: etch-in 0.5s var(--ease-authority) both; }
 
-.etched-panel { animation: etch-in 0.4s ease-out both; }
-
+/* Slow, weighty drift on full-bleed plant photography — restrained,
+   not a "hero carousel" effect. */
 @keyframes ken-burns {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  50% { transform: scale(1.045); }
 }
+.ken-burns { animation: ken-burns 26s ease-in-out infinite; }
 
-.ken-burns { animation: ken-burns 20s ease-in-out infinite; }
+/* Hairline draw — used for rule dividers between sections/rows. */
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.draw-line { transform-origin: left; animation: draw-line 0.9s var(--ease-authority) both; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 11px;
 }
 ::-webkit-scrollbar-track {
-  background: #e8ebf1;
+  background: #e9e2d1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #b7aa96;
-  border-radius: 9999px;
-  border: 3px solid #e8ebf1;
+  background: #5c564a;
+  border: 3px solid #e9e2d1;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b5652e;
+  background: #b08432;
 }

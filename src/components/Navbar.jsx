@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ArrowRight, Phone, Mail, Facebook, Instagram, Linkedin } from 'lucide-react'
+import { Menu, X, ArrowRight, Phone, Mail } from 'lucide-react'
 import Logo from './Logo.jsx'
 import LangSwitcher from './LangSwitcher.jsx'
 import siteConfig from '../config/siteConfig.js'
@@ -24,11 +24,6 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const c = siteConfig.contact
-  const socials = [
-    { href: siteConfig.social.facebook, Icon: Facebook },
-    { href: siteConfig.social.instagram, Icon: Instagram },
-    { href: siteConfig.social.linkedin, Icon: Linkedin },
-  ]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -47,7 +42,7 @@ export default function Navbar() {
           scrolled ? 'max-h-0 opacity-0' : 'max-h-14 opacity-100'
         }`}
       >
-        <div className="container-page flex h-14 items-center justify-between gap-4 font-mono text-[0.78rem]">
+        <div className="container-page flex h-14 items-center gap-4 font-mono text-[0.78rem]">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a href={`tel:${c.phone}`} className="inline-flex items-center gap-2 transition hover:text-copper-500">
               <Phone className="h-3.5 w-3.5" />
@@ -57,20 +52,6 @@ export default function Navbar() {
               <Mail className="h-3.5 w-3.5" />
               <span>{c.email}</span>
             </a>
-          </div>
-          <div className="hidden items-center gap-3 sm:flex">
-            {socials.map(({ href, Icon }, i) => (
-              <a
-                key={i}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="grid h-8 w-8 place-items-center border border-white/15 transition hover:border-copper-500 hover:text-copper-500"
-                aria-label="Social link"
-              >
-                <Icon className="h-3.5 w-3.5" />
-              </a>
-            ))}
           </div>
         </div>
       </div>

@@ -2,5 +2,15 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Environment files — never commit real credentials.
+# .env.example is intentionally tracked as documentation.
 .env
+.env.*
+!.env.example
+
+# Tooling / OS
+.vercel
+*.log
+npm-debug.log*
 .DS_Store

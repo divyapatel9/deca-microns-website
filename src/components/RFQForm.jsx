@@ -23,6 +23,22 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
+const EMAILJS_CONFIGURED = Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY)
+
+// Vite inlines VITE_* at build time, so a missing variable is a deploy-time
+// mistake that would otherwise only surface when a customer hits submit.
+// Warn loudly in the console as soon as the form module loads.
+if (!EMAILJS_CONFIGURED) {
+  console.warn(
+    '[Deca Microns] EmailJS is not configured. Enquiry forms will show an error on submit. ' +
+      'Set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID and VITE_EMAILJS_PUBLIC_KEY ' +
+      '(locally in .env, or in the Vercel project Environment Variables) and rebuild.',
+  )
+}
+
+// Upper bound on a send so the button can never stay stuck on "Sending...".
+const SEND_TIMEOUT_MS = 20000
+
 export default function RFQForm({ compact = false, onClose }) {
   const [form, setForm] = useState(initial)
   const [errors, setErrors] = useState({})
@@ -43,40 +59,56 @@ export default function RFQForm({ compact = false, onClose }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    // Guard re-entrant submits (double click, or Enter key in a text field).
+    if (status === 'sending') return
     if (!validate()) return
     setStatus('sending')
 
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+    if (!EMAILJS_CONFIGURED) {
       console.error(
-        'EmailJS is not configured — set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID and VITE_EMAILJS_PUBLIC_KEY in .env',
+        '[Deca Microns] Enquiry not sent: EmailJS environment variables are missing at build time. ' +
+          'Set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID and VITE_EMAILJS_PUBLIC_KEY and redeploy.',
       )
       setStatus('error')
       return
     }
 
+    let timeoutId
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          name: form.name,
-          company: form.company,
-          email: form.email,
-          phone: form.phone,
-          country: form.country || 'Not specified',
-          buyer_type: form.buyerType,
-          product: form.product,
-          quantity: form.quantity || 'Not specified',
-          message: form.message || 'No additional details provided.',
-          to_email: siteConfig.contact.email,
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY },
-      )
+      await Promise.race([
+        emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          {
+            name: form.name,
+            company: form.company,
+            email: form.email,
+            phone: form.phone,
+            country: form.country || 'Not specified',
+            buyer_type: form.buyerType,
+            product: form.product,
+            quantity: form.quantity || 'Not specified',
+            message: form.message || 'No additional details provided.',
+            to_email: siteConfig.contact.email,
+          },
+          { publicKey: EMAILJS_PUBLIC_KEY },
+        ),
+        new Promise((_, reject) => {
+          timeoutId = setTimeout(
+            () => reject(new Error(`EmailJS request timed out after ${SEND_TIMEOUT_MS}ms`)),
+            SEND_TIMEOUT_MS,
+          )
+        }),
+      ])
       setStatus('success')
       setForm(initial)
     } catch (err) {
-      console.error('EmailJS send failed:', err)
+      // Covers network failure, EmailJS rejection and the timeout above —
+      // in every case the form leaves the "sending" state.
+      console.error('[Deca Microns] EmailJS send failed:', err)
       setStatus('error')
+    } finally {
+      clearTimeout(timeoutId)
     }
   }
 

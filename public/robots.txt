@@ -1,0 +1,10 @@
+# Deca Microns — robots.txt
+# Allow all search engines to crawl the whole marketing site.
+
+User-agent: *
+Allow: /
+
+# ACTION REQUIRED AFTER CONNECTING THE CUSTOM DOMAIN:
+# Replace REPLACE_WITH_YOUR_DOMAIN below with the real domain
+# (for example: https://www.decamicrons.com), then redeploy.
+Sitemap: https://REPLACE_WITH_YOUR_DOMAIN/sitemap.xml

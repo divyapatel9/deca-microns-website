@@ -122,7 +122,6 @@ export default function Home() {
                   <div className="flex items-center justify-between"><span className="font-display text-3xl text-copper-500">{String(index + 1).padStart(2, '0')}</span><Icon className="h-5 w-5 text-white/65 transition-colors group-hover:text-copper-500" /></div>
                   <h3 className="mt-8 font-display text-xl text-white">{application.name}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist-100/70">{application.summary}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-copper-500">{application.grades.length === 2 ? 'Calcite + Dolomite' : 'Calcite grade'}</span>
                 </motion.div>
               )
             })}

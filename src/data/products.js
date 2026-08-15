@@ -21,11 +21,11 @@ export const products = [
     highlights: [
       { label: 'Whiteness', value: '96%' },
       { label: 'D97 Range', value: '8\u201324 \u00b5m' },
-      { label: 'CaCO\u2083', value: '92%' },
+      { label: 'CaCO\u2083', value: '96%' },
     ],
     specs: {
       'Chemical Formula': 'CaCO\u2083',
-      'CaCO\u2083 Content': '\u2265 92%',
+      'CaCO\u2083 Content': '\u2265 96%',
       Whiteness: '94 \u2013 96%',
       'Brightness (ISO)': '92 \u2013 96%',
       'Particle Size (D97)': '8 \u2013 24 \u00b5m (selectable)',

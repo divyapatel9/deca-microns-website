@@ -22,7 +22,7 @@ export default function Products() {
         eyebrow="Our Minerals"
         title="Calcite and dolomite,"
         titleAccent="precisely milled."
-        subtitle="Two carbonate minerals, each engineered to a specified D97 between 8 and 25 microns — and each available with an optional stearic-acid surface coating."
+        subtitle="Two carbonate minerals, each engineered to a specified D97 between 8 to 25 microns and each available with an optional stearic-acid surface coating."
         video="/deca-raw-material.mp4"
       />
 

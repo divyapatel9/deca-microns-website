@@ -17,9 +17,9 @@ const compare = {
     specs: [
       { label: 'Whiteness', value: 96, suffix: '%' },
       { label: 'D97 Range', value: '8–24', suffix: ' µm' },
-      { label: 'CaCO₃ Purity', value: 92, suffix: '%' },
+      { label: 'CaCO₃ Purity', value: 96, suffix: '%' },
     ],
-    more: ['Moisture ≤ 0.2%', 'Oil absorption 14–20 g/100g', 'Available coated or uncoated'],
+    more: ['Moisture ≤ 0.2%', 'Oil absorption 14–20 g/100g', 'Available coated and uncoated'],
   },
   dolomite: {
     title: 'Dolomite',
@@ -31,7 +31,7 @@ const compare = {
       { label: 'D97 Range', value: '8–25', suffix: ' µm' },
       { label: 'Whiteness', value: 97, suffix: '%+' },
     ],
-    more: ['Moisture ≤ 0.2%', 'Acid insolubles < 1%', 'Available coated or uncoated'],
+    more: ['Moisture ≤ 0.2%', 'Acid insolubles < 1%', 'Available coated and uncoated'],
   },
 }
 
